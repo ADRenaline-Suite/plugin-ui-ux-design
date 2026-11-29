@@ -62,7 +62,7 @@ Screen: payment. State: network error. Heuristic: Visibility of system status. S
 
 ## Prerequisites
 
-- **Screen or flow.** An `accepted` file, or what is described in this turn. If neither exists, write a sketch in this turn with template `single-task` and template `task-blocks` (one block per subtask, plus the primary action) and review that sketch. State of this review: `proposed`, because the screen was assumed. Change the screen with `/uiux-sketch` or `/uiux-mock`. Regenerate this review with `/uiux-heuristics`.
+- **Screen or flow.** An `accepted` file, or what is described in this turn. If neither exists, write a sketch in this turn with template `single-task` and template `task-blocks` (one block per subtask, plus the primary action) and review that sketch. State of that tasks file and of that sketch: `proposed`. State of this review: `proposed`, because the screen was assumed. Change the screen with `/uiux-sketch` or `/uiux-mock`. Regenerate this review with `/uiux-heuristics`.
 
 ## Prompts
 

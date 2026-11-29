@@ -47,7 +47,7 @@ The handoff separates the amount and the form with `space.stack` (16 px). The sc
 ## Prerequisites
 
 - **Handoff.** An `accepted` handoff. If there is only a mock or a kit, the review stays `proposed` and says the handoff was missing. Does not stop the delivery. Change it with `/uiux-handoff`. Regenerate this review with `/uiux-implementation-review`.
-- **Screenshot or URL.** The built screen, in this turn. This stops the delivery. No template. Write no files. There is no default for a screen that is not built yet. No earlier command.
+- **Screenshot or URL.** The built screen, the code, or a URL in this turn. If none exist and the person asked to build, build first and then review. Do not stop to ask for a screenshot.
 
 ## Prompts
 

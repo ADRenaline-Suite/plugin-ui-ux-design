@@ -53,11 +53,15 @@ If the reference gives no template and does not stop, write the artifact as it s
 
 This skill has no stop that writes nothing. Do not invent a persona's name or biography, a competing idea, or the winner.
 
+## Finish the task
+
+Deliver what was asked. Fill missing facts from the project and this skill's practice. Do not invent wireframes, mocks, handoffs, use cases, copy files, or accessibility notes unless the person asked for them. Do not stop with only a Missing list.
+
 ## Delivery
 
 The folder is `adrenaline/ui-ux-design/` at the project root. If `.cursor/adrenaline.json` has `outputDirs["plugin-ui-ux-design"]` set to a relative path, without `..` and not absolute, use that path. If the file, the key, or a valid path is missing, use `adrenaline/ui-ux-design/` and, in the last case, say so. If `adrenaline/ui-ux-design/` does not exist yet and `ui-ux-design/` at the project root already has this plugin's `ORIGIN.json` or `STATUS.md`, keep writing there and say so. Create the folder if it does not exist. Do not write outside it.
 
-One subject is one subfolder, `<topic>` in kebab-case (`login`, `reservar-mesa`). Files of that subject go there, including the pieces written in the same turn. A different subject gets a new subfolder. `<NNN>` is the next free number in the whole output folder, and it is not reused. `STATUS.md` and `ORIGIN.json` stay in the output folder. The `archivo` cell is `<topic>/<file>`.
+One subject is one subfolder, `<topic>` in kebab-case (`login`, `reservar-mesa`). Each piece of that subject goes in `<topic>/<type>/`, where `<type>` is the English piece id (`wireframe`, `sketch`, `mock`, `tasks`), including the files written in the same turn. A different subject gets a new subfolder. `<NNN>` is the next free number in the whole output folder, and it is not reused. `STATUS.md` and `ORIGIN.json` stay in the output folder. The `archivo` cell is `<topic>/<type>/<file>`.
 
 The file is `<NNN>-sprint-frame-<topic>.md` or `<NNN>-solution-sketch-<topic>.md`. `<NNN>` is the next free integer, three digits, and it is not reused.
 
@@ -65,12 +69,15 @@ Keep `<folder>/STATUS.md` with columns `N`, `archivo`, `estado`, `sustituye`, an
 
 Keep `<folder>/ORIGIN.json` beside `STATUS.md`. It is not an `<NNN>` file and it has no row in `STATUS.md`. Write it when the folder is created. On a later delivery, write it again only when it is missing or a field differs. The fields are `suite` `ADRenaline-Suite`, `plugin` `plugin-ui-ux-design`, `repository` `https://github.com/ADRenaline-Suite/plugin-ui-ux-design`, and `convention` `adr-001`. The marker names the folder. It does not say that each file inside is unchanged.
 
-If the topic already has a file of the same type:
+If this subject already has this piece:
 
-- The user asks to amend that same file: edit the same file, keep the `<NNN>`, and keep `accepted` if it already was.
-- The user replaces it: next `<NNN>`, the previous row becomes `superseded` (`sustituye` points at the new `N`), and the new row takes the state that fits.
-- A second solution sketch for another idea: next `<NNN>`. Do not supersede the other idea.
-- New topic: next `<NNN>`.
+- A `proposed` file is edited. Keep the `<NNN>` and leave it `proposed`. Do not open another file. A `proposed` file is never marked `superseded`. A request for a new version of a `proposed` file still edits that file.
+- An `accepted` file stays as it is unless this message is a direct instruction. The instruction names the `<NNN>` and one act: amend (`amend 012`, `enmienda el 012`) or a new version (`new version of 012`, `versión nueva del 012`). Amend edits that file, keeps the `<NNN>`, and keeps `accepted`. A new version takes the next `<NNN>` and leaves that new row `proposed`. The rows of the previous `<NNN>` become `superseded` (`sustituye` points at the new `N`). Delete the previous files. Keep those `STATUS.md` rows. Set `notas` to `file removed`, with no `|`.
+- A change to an `accepted` file that does not name the `<NNN>` and the act writes nothing. The reply asks for one instruction: amend that `<NNN>`, or a new version.
+- A `deprecated` file is deleted when the user asks to remove it. The `STATUS.md` row stays, state `deprecated`, `notas` `file removed`, with no `|`.
+- A new subject, or a piece this subject does not have yet, takes the next `<NNN>`. Its state is the one this skill names for a new delivery.
+- When more than one `proposed` file matches this piece and this subject, edit the one with the highest `<NNN>` and say which one.
+- A second solution sketch for another idea takes the next `<NNN>`. Leave the other idea as it is.
 
 `proposed` when a template was applied, or when the idea is still pending. `accepted` when the facts the reference requires came from the user or from an `accepted` file. When you close, say the folder, the file, the `N`, the state, and the next command. Do not run that command.
 
@@ -206,7 +213,8 @@ participant,task,success,time_s,errors,assistance,notes
 Before you close, evaluate this list and the `## Done` list in the reference for this situation. A command fixes the situation: use the reference that command names. Every item is true, or you fix the delivery in this turn. Do not leave a file that fails an item. Do not mark it `accepted` while an item fails. A template the reference names is applied and recorded under Assumed; the delivery uses the state that reference names. A request for the steps writes no files and does not use the delivery items below: the reply is the week sequence.
 
 - The situation of this turn is the only one written, unless the request asked for two. Each delivery has its own `<NNN>`.
-- Files are only in the output folder, under `<topic>/`, named as Delivery says. `<NNN>` is not reused. `STATUS.md` matches the files and the state this situation allows. A gap the reference leaves as `proposed` stays `proposed`.
+- A `proposed` file of this piece is edited in place and stays `proposed`. An `accepted` file changes only when the message names its `<NNN>` and says amend or new version. A new version marks the previous row `superseded`, deletes that file, and keeps the row.
+- Files are only in the output folder, under `<topic>/<type>/`, named as Delivery says. `<NNN>` is not reused. `STATUS.md` matches the files and the state this situation allows. A gap the reference leaves as `proposed` stays `proposed`.
 - `ORIGIN.json` is in the output folder. Its four fields match this plugin. It has no row in `STATUS.md`.
 - The artifact language matches the request. `STATUS.md` columns stay `N`, `archivo`, `estado`, `sustituye`, `notas`.
 - Every field the template requires is filled. No placeholder remains (`#…`, `<task>`, `TBD`, lorem ipsum). A field the reference tells you to leave blank until data arrives is blank on purpose, and the state is the one the reference names.

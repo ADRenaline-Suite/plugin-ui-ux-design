@@ -62,7 +62,7 @@ Pantalla: pago. Estado: error de red. Heurística: Visibility of system status. 
 
 ## Prerrequisitos
 
-- **Pantalla o flujo.** Un archivo `accepted`, o lo que se describe en este turno. Si no existe ninguno, escribe un sketch en este turno con la plantilla `single-task` y la plantilla `task-blocks` (un bloque por subtarea, más la acción principal) y revisa ese sketch. Estado de esta revisión: `proposed`, porque la pantalla se asumió. Cambia la pantalla con `/uiux-sketch` o `/uiux-mock`. Regenera esta revisión con `/uiux-heuristics`.
+- **Pantalla o flujo.** Un archivo `accepted`, o lo que se describe en este turno. Si no existe ninguno, escribe un sketch en este turno con la plantilla `single-task` y la plantilla `task-blocks` (un bloque por subtarea, más la acción principal) y revisa ese sketch. Estado de ese archivo de tareas y de ese sketch: `proposed`. Estado de esta revisión: `proposed`, porque la pantalla se asumió. Cambia la pantalla con `/uiux-sketch` o `/uiux-mock`. Regenera esta revisión con `/uiux-heuristics`.
 
 ## Indicaciones
 

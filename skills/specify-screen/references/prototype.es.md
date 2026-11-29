@@ -44,9 +44,9 @@ Medidas, tokens anotados y requisitos de accesibilidad. Eso se queda en el hando
 
 ## Prerrequisitos
 
-- **Tarea.** Un análisis de tareas `accepted`, o la tarea de este turno. Si no existe ninguno, escríbela con la plantilla `single-task`. Estado: `accepted`. Cámbiala con `/uiux-tasks`. Regenera este prototipo con `/uiux-prototype`.
+- **Tarea.** Un análisis de tareas `accepted`, o la tarea de este turno. Si no existe ninguno, y este asunto todavía no tiene archivo de tareas, escríbela con la plantilla `single-task`. Estado de ese archivo: `proposed`. No abras un segundo archivo de tareas. Este prototipo se queda `proposed` cuando la tarea es esa plantilla o un archivo de tareas `proposed` que ya existe. Este prototipo se queda `accepted` cuando la tarea se dijo en este turno o vino de un análisis de tareas `accepted`. Cámbiala con `/uiux-tasks`. Regenera este prototipo con `/uiux-prototype`.
 - **Camino.** Un flujo de usuario `accepted`, o el camino de este turno. Si no existe ninguno, escríbelo con la plantilla `linear-three` (las mismas reglas de pantallas que el mock). Estado: `accepted`. Cámbialo con `/uiux-user-flow`. Regenera este prototipo con `/uiux-prototype`.
-- **Pantalla dibujada.** Un mock `accepted`, o un wireframe `accepted`, o los bloques de la pantalla en este turno. Si no existe ninguno, escribe un wireframe en este turno con la plantilla `task-blocks`: un bloque por subtarea de la tarea, más la acción principal. Estado: `accepted`. Cámbialo con `/uiux-wireframe` o `/uiux-mock`. Regenera este prototipo con `/uiux-prototype`.
+- **Pantalla dibujada.** Un mock `accepted`, o un wireframe `accepted`, o los bloques de la pantalla en este turno. Si no existe ninguno, escribe un wireframe en este turno con la plantilla `task-blocks`: un bloque por subtarea de la tarea, más la acción principal. Estado: `accepted` cuando la tarea se dijo en este turno o vino de un análisis de tareas `accepted`, y `proposed` cuando el archivo de tareas es `proposed`. Cámbialo con `/uiux-wireframe` o `/uiux-mock`. Regenera este prototipo con `/uiux-prototype`.
 
 ## Indicaciones
 

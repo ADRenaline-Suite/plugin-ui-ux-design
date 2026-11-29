@@ -44,7 +44,7 @@ Mock of payment in the light theme, with the shop kit's action color and type. T
 
 ## Prerequisites
 
-- **Task.** An `accepted` task analysis, or the task in this turn. If neither exists, write it in this turn with template `single-task`. State: `accepted`. Change it with `/uiux-tasks`. Regenerate this mock with `/uiux-mock`.
+- **Task.** An `accepted` task analysis, or the task in this turn. If neither exists, and this subject has no tasks file yet, write it in this turn with template `single-task`. State of that file: `proposed`. Do not open a second tasks file. This mock stays `proposed` when the task is that template or an existing `proposed` tasks file. This mock stays `accepted` when the task was stated in this turn or came from an `accepted` task analysis. Change it with `/uiux-tasks`. Regenerate this mock with `/uiux-mock`.
 - **Path.** An `accepted` user flow, or the path in this turn. If neither exists, write the user flow in this turn with template `linear-three`: the screens named in the request, in that order; one screen becomes that screen then a result, and the error returns to it with the data kept; no screen named becomes form, wait, result. A payment or an irreversible action (pay, delete, send, publish, buy, transfer) inserts a confirm screen before the result. State: `accepted`. Change it with `/uiux-user-flow`. Regenerate this mock with `/uiux-mock`.
 - **UI kit.** An `accepted` kit, a named preset, or the tokens in this turn. If none of these arrive, write preset `plain` with `define-appearance` and then the mock. State: `accepted`. Change it with `/uiux-ui-kit`. Regenerate this mock with `/uiux-mock`. Do not invent a palette.
 

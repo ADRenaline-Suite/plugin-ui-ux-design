@@ -57,7 +57,7 @@ Tarea de escenario: «Terminas el pedido de camino al trabajo y quieres pagarlo 
 
 ## Prerrequisitos
 
-- **Tarea.** La tarea a probar, en este turno, o un análisis de tareas `accepted`. Si no existe ninguno, escríbela con la plantilla `single-task`. Estado: `accepted`. Cámbiala con `/uiux-tasks`. Regenera este plan con `/uiux-usability-test`.
+- **Tarea.** La tarea a probar, en este turno, o un análisis de tareas `accepted`. Si no existe ninguno, y este asunto todavía no tiene archivo de tareas, escríbela con la plantilla `single-task`. Estado de ese archivo: `proposed`. No abras un segundo archivo de tareas. Este plan se queda `proposed` cuando la tarea es esa plantilla o un archivo de tareas `proposed` que ya existe. Este plan se queda `accepted` cuando la tarea se dijo en este turno o vino de un análisis de tareas `accepted`. Cámbiala con `/uiux-tasks`. Regenera este plan con `/uiux-usability-test`.
 - **Número de participantes.** Lo da quien pide el plan. Si falta, plantilla `nielsen-5`: 5 personas, cualitativo, no reclutadas. Nielsen, Why You Only Need to Test with 5 Users (2000). No inventes nombres. Estado: `accepted`. Cámbialo con `/uiux-usability-test`. Regenera con `/uiux-usability-test`.
 
 ## Indicaciones

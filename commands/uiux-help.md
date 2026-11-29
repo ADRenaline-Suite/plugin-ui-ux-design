@@ -23,15 +23,15 @@ Keep the section headings, in this order: Plugin, Commands, Skills, Rules, Agent
 - [**/uiux-tasks**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/understand-user/references/tasks.md) — Task analysis (skill understand-user): the person's goal, the tasks, the steps, and the order, before any screen is drawn.
 - [**/uiux-journey-map**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/understand-user/references/journey-map.md) — Journey map (skill understand-user): one person's path through a scenario, with actions, thoughts, emotions, and opportunities, without proposing the interface.
 - [**/uiux-brief**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/understand-user/references/brief.md) — Design brief (skill understand-user): the problem, who it is for, the constraints, and the measurable success criteria, before the form of the interface is chosen.
-- [**/uiux-sprint-frame**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/facilitate-design-sprint/references/sprint-frame.md) — Design-sprint frame (skill facilitate-design-sprint): the long-term goal, the questions the week must answer, and the target moment, before any solution is drawn.
+- [**/uiux-sprint-frame**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/facilitate-design-sprint/references/sprint-frame.md) — ⚠️ HEAVY — Design-sprint frame (skill facilitate-design-sprint): the long-term goal, the questions the week must answer, and the target moment, before any solution is drawn.
 - [**/uiux-solution-sketch**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/facilitate-design-sprint/references/solution-sketch.md) — Solution sketch (skill facilitate-design-sprint): one competing idea in three beats, before a winner is picked. It is not the screen sketch.
 - [**/uiux-sketch**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/specify-screen/references/sketch.md) — Sketch (skill specify-screen): the idea of a screen and its blocks (named zones), without measure, color, or final copy.
 - [**/uiux-wireframe**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/specify-screen/references/wireframe.md) — Wireframe (skill specify-screen): hierarchy and layout of a screen by window size, without brand color or a final typeface.
-- [**/uiux-mock**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/specify-screen/references/mock.md) — Mock (skill specify-screen): the visual appearance of a screen with the UI kit tokens, without the path or the specification for building it.
-- [**/uiux-prototype**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/specify-screen/references/prototype.md) — Prototype (skill specify-screen): linked screens for walking a task in the browser, without measures or accessibility requirements.
-- [**/uiux-handoff**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/specify-screen/references/handoff.md) — Handoff (skill specify-screen): measures, states, copy, behavior by window size, and accessibility, so the screen can be built without guessing.
+- [**/uiux-mock**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/specify-screen/references/mock.md) — ⚠️ HEAVY — Mock (skill specify-screen): the visual appearance of a screen with the UI kit tokens, without the path or the specification for building it.
+- [**/uiux-prototype**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/specify-screen/references/prototype.md) — ⚠️ HEAVY — Prototype (skill specify-screen): linked screens for walking a task in the browser, without measures or accessibility requirements.
+- [**/uiux-handoff**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/specify-screen/references/handoff.md) — ⚠️ HEAVY — Handoff (skill specify-screen): measures, states, copy, behavior by window size, and accessibility, so the screen can be built without guessing.
 - [**/uiux-user-flow**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/arrange-screens/references/user-flow.md) — User flow (skill arrange-screens): the path between screens to complete a task, with decisions and returns, without the layout of each screen.
-- [**/uiux-wireflow**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/arrange-screens/references/wireflow.md) — Wireflow (skill arrange-screens): the same path of a task, with the hierarchy of each step in view, without color or build measures.
+- [**/uiux-wireflow**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/arrange-screens/references/wireflow.md) — ⚠️ HEAVY — Wireflow (skill arrange-screens): the same path of a task, with the hierarchy of each step in view, without color or build measures.
 - [**/uiux-sitemap**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/arrange-screens/references/sitemap.md) — Sitemap (skill arrange-screens): which screens exist and how they are grouped, without the path of a task or the look of each screen.
 - [**/uiux-moodboard**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/define-appearance/references/moodboard.md) — Moodboard (skill define-appearance): visual direction (references, color, type, and tone) on sample screens, before tokens and components are fixed.
 - [**/uiux-ui-kit**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/skills/define-appearance/references/ui-kit.md) — UI kit (skill define-appearance): components, tokens (color, typography, space, radius, and elevation), and rules for repeating the design, with presets plain (default), dense, material-3, hig, and fluent-2.
@@ -60,13 +60,23 @@ Keep the section headings, in this order: Plugin, Commands, Skills, Rules, Agent
 
 ## Rules
 
-- [**output-folder**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/rules/output-folder.mdc) — Every file goes in `adrenaline/ui-ux-design/<topic>/` (or under `outputDirs["plugin-ui-ux-design"]` of `.cursor/adrenaline.json`). One subject is one folder. The artifact follows the language of the request.
-- [**ui-fidelity**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/rules/ui-fidelity.mdc) — A missing design input uses a named template and is recorded as assumed. Consistency without a product kit, and an implementation review without a built screen, still stop.
-- [**design-sprint**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/rules/design-sprint.mdc) — A design sprint writes the frame and one competing solution sketch, and asks the other commands for the rest of the week.
+
+- [**output-folder**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/rules/output-folder.mdc) — Agent decides. Every file goes in `adrenaline/ui-ux-design/` (or outputDirs["plugin-ui-ux-design"] in .cursor/adrenaline.json).
+- [**finish-the-task**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/rules/finish-the-task.mdc) — Agent decides. Finish the task. A missing input is created from the project and the practice. Plugins do not stop each other.
+
+- [**ui-fidelity**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/rules/ui-fidelity.mdc) — Agent decides. A missing design input uses a named template and is recorded as assumed. Template `single-task` leaves that tasks file and the piece written from it `proposed`. A missing kit, copy file, or accessibility note is written in this turn and the task continues. A proposed piece is edited in place. An accepted piece changes only when the message names its number and says amend or new version.
+- [**design-sprint**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/rules/design-sprint.mdc) — Agent decides. A design sprint writes the frame and one competing solution sketch, and asks the other commands for the rest of the week.
 
 ## Agents
 
 - [**plugin-ui-ux-design**](https://github.com/ADRenaline-Suite/plugin-ui-ux-design/blob/main/agents/plugin-ui-ux-design.md) — Use when the request asks for tasks, a journey, a brief, a screen, a UI kit, a design sprint, or a review of an interface.
+
+## Token budget
+
+- **FIXED-TAX** — This plugin: `0` tokens from `alwaysApply: true` rules (unless noted below). Suite target: under ~1500 tokens/turn across installed plugins. See `adrenaline/software-architect/012-adr-presupuesto-contexto-tokens.md`.
+- Rules listed above are **Agent decides** (`alwaysApply: false`) unless a line says **Always**.
+- **⚠️ HEAVY** — Prefer a dedicated chat for large references or multi-file design/architecture/context refreshes. Do not mix with unrelated implementation.
+- Skills and subagents do not inject their full body every turn; cost appears when they are used.
 
 ## Output
 

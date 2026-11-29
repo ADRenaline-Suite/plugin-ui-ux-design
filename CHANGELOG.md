@@ -1,6 +1,18 @@
+## Unreleased
+
+### Changed
+
+- Token budget (ADR 012): only critical rules stay `alwaysApply: true`. `finish-the-task`, `output-folder`, and craft rules are Agent decides. Help catalogs include a Token budget section.
 # Changelog
 
 ## [Unreleased]
+
+### Changed
+- A missing input no longer stops the task. The plugin reads the project and creates that input from the request and its practice, in the same turn.
+
+- Each piece of a subject is saved in `<topic>/<type>/`. `<type>` is the English piece id (`wireframe`, `sketch`, `mock`). The `archivo` cell is `<topic>/<type>/<file>`. `<NNN>` stays monotonic across the output folder. This is the 2026-11-15 amendment of ADR 8 and applies only to this plugin.
+- A `proposed` piece is edited in place and stays `proposed`. An `accepted` piece changes only when the message names its `<NNN>` and says amend or new version. A new version marks the previous row `superseded`, deletes that file, and keeps the row. This is the 2026-11-15 amendment of ADR 1 and applies only to this plugin.
+- Template `single-task` leaves the tasks file `proposed`, and the piece written from it stays `proposed`. A task stated in the message, or an `accepted` task analysis, leaves that piece `accepted` unless another gap already keeps it `proposed`.
 
 ### Added
 

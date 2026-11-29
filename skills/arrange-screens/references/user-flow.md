@@ -50,7 +50,7 @@ Pay with a card. From "Payment details" the path goes to "Result" if the charge 
 
 ## Prerequisites
 
-- **Task.** An `accepted` task analysis, or the task in this turn. If neither exists, write it with template `single-task`. State: `accepted`. Change it with `/uiux-tasks`. Regenerate this flow with `/uiux-user-flow`.
+- **Task.** An `accepted` task analysis, or the task in this turn. If neither exists, and this subject has no tasks file yet, write it with template `single-task`. State of that file: `proposed`. Do not open a second tasks file. This flow stays `proposed` when the task is that template or an existing `proposed` tasks file. This flow stays `accepted` when the task was stated in this turn or came from an `accepted` task analysis. Change it with `/uiux-tasks`. Regenerate this flow with `/uiux-user-flow`.
 - **Screens.** The list of screens on the path, in this turn. If it is missing, template `linear-three`: screens named in the request, in that order; one screen becomes that screen then a result, and the error returns to it with the data kept; none named becomes form, wait, result. A payment or an irreversible action inserts confirm before the result. State: `accepted`. Change it with `/uiux-user-flow`. Regenerate with `/uiux-user-flow`.
 
 ## Prompts

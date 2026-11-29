@@ -18,7 +18,7 @@ La solución de interfaz. Una oportunidad no es una pantalla.
 
 1. Copia la persona como la dio quien pide: nombre o rol, y lo que ya se sabe de ella. Si no hay persona, aplica la plantilla `role-from-task`. No inventes un nombre, una edad ni una biografía.
 2. El escenario es la situación concreta en la que ocurre la meta (dónde, con qué prisa, con qué información). Si quien pide no lo dio, aplica la plantilla `complete-the-task`.
-3. Las fases siguen el orden de las tareas, si las tareas ya existen. Si no existen, toma las fases del relato de quien pide. Si tampoco hay relato, las fases son las tres subtareas de la plantilla `single-task` (ingresar los datos, confirmar, ver el resultado). No inventes tramos de más. El pensamiento y la emoción sin evidencia se quedan en «sin evidencia».
+3. Las fases siguen el orden de las tareas, si las tareas ya existen. Si no existen, toma las fases del relato de quien pide. Si tampoco hay relato, las fases son las tres subtareas de la plantilla `single-task` (ingresar los datos, confirmar, ver el resultado) y este mapa se queda `proposed`. No inventes tramos de más. El pensamiento y la emoción sin evidencia se quedan en «sin evidencia».
 4. En cada fase escribe acción, pensamiento, emoción y oportunidad. El pensamiento y la emoción salen de lo que contó quien pide (una cita, una queja, una observación). Si no hay evidencia, deja el campo en «sin evidencia» y pregunta. No rellenes una curva emocional.
 5. La oportunidad dice qué tendría que cambiar en esa fase. No dibujes la pantalla.
 

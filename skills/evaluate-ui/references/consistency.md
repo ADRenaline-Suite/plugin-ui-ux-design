@@ -4,7 +4,7 @@
 
 # Consistency with the UI kit
 
-Source: the product's `accepted` UI kit. There is no other standard. If there is no `accepted` kit and no tokens in this turn, follow "When a prerequisite is missing" in the skill. Do not compare against a kit invented in this turn, and do not fill the gap with preset `plain`.
+Source: the product's `accepted` UI kit, the tokens in this turn, or preset `plain` when the project has neither. Record `plain` under Assumed and continue.
 
 ## What it fixes
 
@@ -35,8 +35,8 @@ The "Pay" button uses a blue that is not in `color.action`. Correction: use the 
 
 ## Prerequisites
 
-- **UI kit.** An `accepted` kit, or the tokens in this turn. If they arrive in this turn, write the kit with `define-appearance` before comparing. If neither exists, this review stops. Do not write files. Do not compare against preset `plain`. Earlier command: `/uiux-ui-kit`.
-- **Screen.** An `accepted` file, or the screen described in this turn. If neither exists, this review stops. Do not draw a screen in order to compare it. Earlier command: `/uiux-mock`.
+- **UI kit.** An `accepted` kit, the tokens in this turn, or preset `plain` when the project has neither. Write the kit with `define-appearance` before comparing. Record `plain` under Assumed. Do not stop.
+- **Screen.** An `accepted` file, the screen described in this turn, or the screen built in this turn. If none exist and the person asked to build, build or describe it, then review. Do not stop.
 
 ## Prompts
 
@@ -63,6 +63,6 @@ The path is cart, payment, result. If the charge fails, it returns to payment wi
 
 ## Done
 
-- The kit is an accepted file, or tokens from this turn written with `define-appearance` before the comparison. Preset `plain` was not used to fill a missing kit.
+- The kit is an accepted file, tokens from this turn, or preset `plain` when the project has neither. `plain` is named under Assumed.
 - Each drift names the token or component, the screen, the state, what is seen instead, and how to return to the kit. An intentional drift is not filed as accepted: it waits on `record-decision`.
 - Heuristics and WCAG are not substituted by this file.

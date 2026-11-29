@@ -53,7 +53,7 @@ gh skill install ADRenaline-Suite/plugin-ui-ux-design
 
 It uses no variables and no services.
 
-Each delivery is saved in `adrenaline/ui-ux-design/<topic>/` at the project root. `<topic>` is the kebab-case subject of the request, so one subject is one folder. `<NNN>` stays monotonic across that output folder and is not reused. The same delivery shares that number: the Markdown and its SVG, CSV, or `.tokens.json`. The folder keeps `STATUS.md` (`proposed` | `accepted` | `deprecated` | `superseded`). When choosing what to follow, `accepted` wins. Beside it, `ORIGIN.json` names this plugin (`suite`, `plugin`, `repository`, `convention` `adr-001`). It is not an `<NNN>` file. The prose of the file follows the language of the request. The type in the file name stays the English piece id. The `STATUS.md` columns stay `N`, `archivo`, `estado`, `sustituye`, `notas`.
+Each delivery is saved in `adrenaline/ui-ux-design/<topic>/<type>/` at the project root. `<topic>` is the kebab-case subject of the request, so one subject is one folder. `<type>` is the English piece id (`wireframe`, `sketch`, `mock`), so the pieces of one plan stay together and each kind stays in its own folder. `<NNN>` stays monotonic across that output folder and is not reused. The same delivery shares that number: the Markdown and its SVG, CSV, or `.tokens.json`. The folder keeps `STATUS.md` (`proposed` | `accepted` | `deprecated` | `superseded`). When choosing what to follow, `accepted` wins. A `proposed` piece of the same subject is edited in place and stays `proposed`. An `accepted` piece changes only when the request names its number and says to amend it or to open a new version. A new version marks the previous row `superseded` and removes that file. The row stays. Beside it, `ORIGIN.json` names this plugin (`suite`, `plugin`, `repository`, `convention` `adr-001`). It is not an `<NNN>` file. The prose of the file follows the language of the request. The type in the file name stays the English piece id. The `STATUS.md` columns stay `N`, `archivo`, `estado`, `sustituye`, `notas`.
 
 If `adrenaline/ui-ux-design/` does not exist yet and `ui-ux-design/` at the project root already holds this plugin's output, files keep going there.
 
@@ -77,7 +77,7 @@ In Cursor, `/uiux-sketch` or the name of another command. In Claude Code, the sa
 
 Before it closes, the command checks the done list of that skill and of that piece. A file that fails a check is corrected in the same turn, or it is not marked `accepted`.
 
-A prerequisite is met by an `accepted` file or by the fact written in the same message. If it is missing, the command writes the piece with the named template and says so at the end: what was assumed automatically, the command that changes it, and the command that regenerates the piece. Sketch and wireframe can still be skipped. A handoff without copy or without notes stays `proposed`. With no kit, no values, and no named preset, preset `plain` is written. The other presets are `dense`, `material-3`, `hig`, and `fluent-2`. Two checks still write nothing: an implementation review without a screenshot or a URL, and a consistency review without a product UI kit or without a screen. Consistency does not use `plain`. HTML is not delivered.
+A prerequisite is met by an `accepted` file or by the fact written in the same message. If it is missing, the command writes the piece with the named template and says so at the end: what was assumed automatically, the command that changes it, and the command that regenerates the piece. Template `single-task` leaves the tasks file `proposed`, and the piece written from it stays `proposed`. A task stated in the message, or an `accepted` task analysis, leaves that piece `accepted` unless another gap already keeps it `proposed`. Sketch and wireframe can still be skipped. A handoff without copy or without notes stays `proposed`. With no kit, no values, and no named preset, preset `plain` is written. The other presets are `dense`, `material-3`, `hig`, and `fluent-2`. A missing copy, note, or kit is written in this turn from the request, plain language, WCAG 2.2 AA, and preset plain. A review uses the built screen or the code. When the person asked to build the screen, that code is written in the same turn.
 
 ## What each command is for
 
@@ -278,7 +278,7 @@ Each command belongs to a skill. The skill is the category: it groups the pieces
 
 ## Order and prerequisites
 
-A solid arrow means the destination writes that earlier piece with its template when it is missing, then continues. A dotted arrow can be skipped, or the delivery stays `proposed`. The thick arrow into consistency still stops: that review does not use preset `plain`, and it does not draw a screen in order to compare it. An implementation review also stops when there is no screenshot or URL. Each group is the skill of those commands. Journey map, brief, moodboard, card sorting, HEART, and the decision are not in the diagram: they do not depend on another command. Their own gaps use a template, or stay `proposed` with the blank named in the reply.
+A solid arrow means the destination writes that earlier piece with its template when it is missing, then continues. A dotted arrow can be skipped, or the delivery stays `proposed`. A consistency review uses the project's tokens, or plain when the project has none. An implementation review uses the built screen, the code, or a URL. If the person asked to build and none of those exist, the screen is built first. Each group is the skill of those commands. Journey map, brief, moodboard, card sorting, HEART, and the decision are not in the diagram: they do not depend on another command. Their own gaps use a template, or stay `proposed` with the blank named in the reply.
 
 ```mermaid
 flowchart TD
@@ -336,27 +336,27 @@ flowchart TD
 
 | Skill | Command | If it is missing |
 | --- | --- | --- |
-| `understand-user` | `/uiux-tasks` | Template `single-task`. `accepted` |
-| `understand-user` | `/uiux-journey-map` | Templates `role-from-task` and `complete-the-task`. `proposed`. No name or biography |
+| `understand-user` | `/uiux-tasks` | Template `single-task`. `proposed` |
+| `understand-user` | `/uiux-journey-map` | Templates `role-from-task` and `complete-the-task`. `proposed`. No name or biography. Phases from `single-task` also leave `proposed` |
 | `understand-user` | `/uiux-brief` | `task-unsupported` and `finish-unaided` leave `proposed`. Platform `web` can leave `accepted` |
 | `facilitate-design-sprint` | `/uiux-sprint-frame` | `two-year-outcome`, `one-question`, and `target-result` leave `proposed`. No persona is invented |
-| `facilitate-design-sprint` | `/uiux-solution-sketch` | No idea: `proposed`. `role-from-task` leaves `proposed`. `three-beats` can leave `accepted` when the idea was given |
-| `specify-screen` | `/uiux-sketch` | Template `single-task`, written in this turn. `accepted` |
-| `specify-screen` | `/uiux-wireframe` | Template `single-task`. `accepted` |
-| `arrange-screens` | `/uiux-user-flow` | Templates `single-task` and `linear-three`. `accepted` |
-| `arrange-screens` | `/uiux-wireflow` | Templates `single-task` and `linear-three`. `accepted` |
-| `arrange-screens` | `/uiux-sitemap` | Templates `one-group` and `single-task`. `accepted` |
+| `facilitate-design-sprint` | `/uiux-solution-sketch` | No idea: `proposed`. `role-from-task` leaves `proposed`. `three-beats` can leave `accepted` when the idea was given. The tasks file from `single-task` stays `proposed` |
+| `specify-screen` | `/uiux-sketch` | Template `single-task`, written in this turn. `proposed` |
+| `specify-screen` | `/uiux-wireframe` | Template `single-task`. `proposed` |
+| `arrange-screens` | `/uiux-user-flow` | Template `single-task` leaves `proposed`. Template `linear-three` alone leaves `accepted` |
+| `arrange-screens` | `/uiux-wireflow` | Template `single-task` leaves `proposed`. Template `linear-three` alone leaves `accepted` |
+| `arrange-screens` | `/uiux-sitemap` | Template `single-task` leaves `proposed`. Template `one-group` alone leaves `accepted` |
 | `define-appearance` | `/uiux-moodboard` | Template `neutral`. `proposed`. No gallery is searched |
 | `define-appearance` | `/uiux-ui-kit` | Preset `plain`. `accepted`. The other presets are named |
-| `specify-screen` | `/uiux-mock` | `single-task`, `linear-three`, and preset `plain`. `accepted` |
-| `specify-screen` | `/uiux-prototype` | `single-task`, `linear-three`, and `task-blocks` (a wireframe in this turn). `accepted` |
+| `specify-screen` | `/uiux-mock` | Template `single-task` leaves `proposed`. `linear-three` and preset `plain` alone leave `accepted` |
+| `specify-screen` | `/uiux-prototype` | Template `single-task` leaves `proposed`. `linear-three` and `task-blocks` alone leave `accepted` |
 | `specify-screen` | `/uiux-handoff` | Writes the mock chain if needed. Copy and notes stay blank. `proposed` until they arrive |
 | `evaluate-ui` | `/uiux-heuristics` | Writes a sketch if there is no screen. The review stays `proposed` |
 | `evaluate-ui` | `/uiux-cognitive-walkthrough` | `single-task` and `linear-three`. `proposed` if they were written in this turn |
-| `evaluate-ui` | `/uiux-consistency` | Stops. No product kit, or no screen: nothing is written. `plain` is not used |
+| `evaluate-ui` | `/uiux-consistency` | Uses the project's tokens, or plain when the project has none. A missing screen is described or built in this turn, then reviewed |
 | `evaluate-ui` | `/uiux-flow-review` | Template `linear-three`. `proposed` if the flow was written in this turn |
 | `evaluate-ui` | `/uiux-implementation-review` | Stops without a screenshot or a URL. Without an `accepted` handoff it stays `proposed` |
-| `test-with-users` | `/uiux-usability-test` | `single-task` and `nielsen-5` (5 people, qualitative, not recruited). `accepted` |
+| `test-with-users` | `/uiux-usability-test` | Template `single-task` leaves `proposed`. `nielsen-5` alone (5 people, qualitative, not recruited) leaves `accepted` |
 | `test-with-users` | `/uiux-test-analysis` | No rows: results stay blank. `proposed`. Nothing is invented |
 | `test-with-users` | `/uiux-card-sorting` | Template `open`. An empty card list stays `proposed` |
 | `test-with-users` | `/uiux-tree-testing` | Writes a sitemap with `one-group`. A plan is `accepted` |

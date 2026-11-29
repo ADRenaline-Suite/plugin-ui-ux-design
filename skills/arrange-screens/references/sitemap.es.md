@@ -49,7 +49,7 @@ Tienda → Pedido → Pago → Resultado. Pago cubre la tarea «pagar con tarjet
 ## Prerrequisitos
 
 - **Pantallas y grupos.** La lista, en este turno. Si falta, plantilla `one-group`: un grupo «Main» (en el idioma del pedido) y las pantallas nombradas en el pedido, o formulario, espera y resultado cuando no se nombra ninguna. Estado: `accepted`. Cámbialo con `/uiux-sitemap`. Regenera con `/uiux-sitemap`.
-- **Tarea.** Cada pantalla nombra la tarea que cubre. Un análisis de tareas `accepted`, o la tarea en este turno. Si no existe ninguno de los dos, plantilla `single-task` en cada pantalla, escrita como un análisis de tareas en este turno. Estado: `accepted`. Cámbialo con `/uiux-tasks`. Regenera este sitemap con `/uiux-sitemap`.
+- **Tarea.** Cada pantalla nombra la tarea que cubre. Un análisis de tareas `accepted`, o la tarea en este turno. Si no existe ninguno de los dos, y este asunto todavía no tiene archivo de tareas, plantilla `single-task` en cada pantalla, escrita como un análisis de tareas en este turno. Estado de ese archivo: `proposed`. No abras un segundo archivo de tareas. Este sitemap se queda `proposed` cuando la tarea es esa plantilla o un archivo de tareas `proposed` que ya existe. Este sitemap se queda `accepted` cuando la tarea se dijo en este turno o vino de un análisis de tareas `accepted`. Cámbialo con `/uiux-tasks`. Regenera este sitemap con `/uiux-sitemap`.
 
 ## Indicaciones
 

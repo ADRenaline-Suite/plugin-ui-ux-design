@@ -39,7 +39,7 @@ Pantalla de pago. Bloques del estado ideal: monto, datos de la tarjeta, acción 
 
 ## Prerrequisitos
 
-- **Tarea.** Un análisis de tareas `accepted`, o la tarea de este turno. Si no existe ninguno, escribe el análisis de tareas en este turno con la plantilla `single-task` (una tarea nombrada a partir del pedido; las subtareas son ingresar los datos, confirmar y ver el resultado). Estado de ese archivo: `accepted`. Este sketch se queda `accepted`. Cambia la tarea con `/uiux-tasks`. Regenera este sketch con `/uiux-sketch`.
+- **Tarea.** Un análisis de tareas `accepted`, o la tarea de este turno. Si no existe ninguno, y este asunto todavía no tiene archivo de tareas, escribe el análisis de tareas en este turno con la plantilla `single-task` (una tarea nombrada a partir del pedido; las subtareas son ingresar los datos, confirmar y ver el resultado). Estado de ese archivo: `proposed`. No abras un segundo archivo de tareas. Este sketch se queda `proposed` cuando la tarea es esa plantilla o un archivo de tareas `proposed` que ya existe. Este sketch se queda `accepted` cuando la tarea se dijo en este turno o vino de un análisis de tareas `accepted`. Cambia la tarea con `/uiux-tasks`. Regenera este sketch con `/uiux-sketch`.
 
 ## Indicaciones
 

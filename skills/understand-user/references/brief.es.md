@@ -20,7 +20,7 @@ La forma de la interfaz. El brief no elige sketch, wireframe ni mock.
 2. «Para quién es» usa la persona que dio quien pide. Si todavía no hay persona, describe a quien nombró quien pide y no inventes un perfil.
 3. Restricciones: plataforma (web, iOS, Android, Windows), el kit de interfaz si existe, y los plazos si los hay. Si la plataforma no está dicha, aplica la plantilla `web`.
 4. Cada criterio de éxito se puede comprobar: qué se mide, en qué tarea y contra qué umbral. Si quien pide no tiene umbral, aplica la plantilla `finish-unaided`. No pongas un porcentaje tuyo.
-5. Si una prueba o una revisión posterior contradice el brief, no lo reescribas en silencio: eso es otra decisión, con el siguiente `<NNN>`, o una enmienda si quien pide la pide.
+5. Si una prueba o una revisión posterior contradice el brief, sigue las reglas de entrega de una pieza que ya existe. Un brief `proposed` se edita en su sitio. Un brief `accepted` cambia solo cuando el mensaje nombra su `<NNN>` y dice enmendar o versión nueva.
 
 ## Plantilla
 

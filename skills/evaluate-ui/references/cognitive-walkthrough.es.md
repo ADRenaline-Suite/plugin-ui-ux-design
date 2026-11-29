@@ -58,7 +58,7 @@ Paso «confirmar el pago» en el estado de error de red. Pregunta 4: no. El bot�
 
 ## Prerrequisitos
 
-- **Tarea.** Un análisis de tareas `accepted`, o la tarea de este turno. Si no existe ninguno, escríbela con la plantilla `single-task`. Cámbiala con `/uiux-tasks`. Regenera este recorrido con `/uiux-cognitive-walkthrough`.
+- **Tarea.** Un análisis de tareas `accepted`, o la tarea de este turno. Si no existe ninguno, y este asunto todavía no tiene archivo de tareas, escríbela con la plantilla `single-task`. Estado de ese archivo: `proposed`. No abras un segundo archivo de tareas. Cámbiala con `/uiux-tasks`. Regenera este recorrido con `/uiux-cognitive-walkthrough`.
 - **Pasos.** Un flujo de usuario `accepted`, o los pasos de este turno. Si no existe ninguno, escribe el flujo con la plantilla `linear-three`. Cámbialo con `/uiux-user-flow`. Regenera este recorrido con `/uiux-cognitive-walkthrough`. Estado de esta revisión: `accepted` cuando la tarea y los pasos ya existían; `proposed` cuando alguno se escribió en este turno a partir de una plantilla.
 
 ## Indicaciones

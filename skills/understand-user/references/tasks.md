@@ -48,7 +48,7 @@ Goal: pay an order with a card.
 
 ## Prerequisites
 
-- **Goal.** Stated by whoever asks for the analysis, in this turn. If it is missing, template `single-task`: one task named from the noun or the verb in the request; subtasks enter the data, confirm, see the result; each depends on the previous one, and the first depends on none. Origin: `template single-task`. State: `accepted`. Change it with `/uiux-tasks`. Regenerate with `/uiux-tasks`.
+- **Goal.** Stated by whoever asks for the analysis, in this turn. If it is missing, template `single-task`: one task named from the noun or the verb in the request; subtasks enter the data, confirm, see the result; each depends on the previous one, and the first depends on none. Origin: `template single-task`. State: `proposed`. A new file whose goal was stated in this turn is `accepted`. Change it with `/uiux-tasks`. Regenerate with `/uiux-tasks`.
 
 ## Prompts
 
@@ -63,7 +63,7 @@ There is no earlier command. The single prompt is the way.
 
 ## Done
 
-- The goal is one sentence. Origin is the use case, the conversation, or template `single-task`. When the template was used, Assumed says so.
+- The goal is one sentence. Origin is the use case, the conversation, or template `single-task`. When the template was used, Assumed says so and the file stays `proposed`. A new file whose goal was stated in this turn is `accepted`. Editing an existing `proposed` file leaves it `proposed`.
 - Tasks are numbered and in order. Each one has subtasks and Depends on. No task was added that the user did not describe and the goal does not require, except the three subtasks of template `single-task`.
 - Screens, visual appearance, final copy, metrics, and a persona are absent.
 - The source line cites Nielsen Norman Group, Task Analysis.

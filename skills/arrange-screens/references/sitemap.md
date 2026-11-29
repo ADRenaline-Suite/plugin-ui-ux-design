@@ -49,7 +49,7 @@ Shop → Order → Payment → Result. Payment covers the task "pay with a card"
 ## Prerequisites
 
 - **Screens and groups.** The list, in this turn. If it is missing, template `one-group`: one group "Main" (in the language of the request) and the screens named in the request, or form, wait, and result when none are named. State: `accepted`. Change it with `/uiux-sitemap`. Regenerate with `/uiux-sitemap`.
-- **Task.** Each screen names the task it covers. An `accepted` task analysis, or the task in this turn. If neither exists, template `single-task` on each screen, written as a task analysis in this turn. State: `accepted`. Change it with `/uiux-tasks`. Regenerate this sitemap with `/uiux-sitemap`.
+- **Task.** Each screen names the task it covers. An `accepted` task analysis, or the task in this turn. If neither exists, and this subject has no tasks file yet, template `single-task` on each screen, written as a task analysis in this turn. State of that file: `proposed`. Do not open a second tasks file. This sitemap stays `proposed` when the task is that template or an existing `proposed` tasks file. This sitemap stays `accepted` when the task was stated in this turn or came from an `accepted` task analysis. Change it with `/uiux-tasks`. Regenerate this sitemap with `/uiux-sitemap`.
 
 ## Prompts
 

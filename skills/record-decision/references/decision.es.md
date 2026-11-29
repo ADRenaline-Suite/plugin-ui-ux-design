@@ -61,5 +61,5 @@ No hay un comando anterior. La indicación única es el camino.
 ## Terminado
 
 - Están el contexto, al menos dos opciones (incluida la descartada), la decisión y las consecuencias. La decisión es la que tomó quien pide. Si no ha elegido, el estado es `proposed` y la decisión dice pendiente. La opción ganadora no la eligió el skill.
-- El estado del archivo y la fila de `STATUS.md` son el mismo. Un reemplazo usa el siguiente `<NNN>` y marca la fila anterior `superseded`.
+- El estado del archivo y la fila de `STATUS.md` son el mismo. Una decisión `proposed` se edita en su sitio. Una decisión `accepted` cambia solo cuando el mensaje nombra su `<NNN>` y dice enmendar o versión nueva. Una versión nueva usa el siguiente `<NNN>`, marca la fila anterior `superseded`, borra ese archivo y conserva la fila.
 - Las consecuencias nombran qué entrega cambia. El handoff, el kit y el flujo no se reescribieron en este archivo.

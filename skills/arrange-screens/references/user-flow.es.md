@@ -50,7 +50,7 @@ Pagar con tarjeta. Desde «Datos de pago» el camino va a «Resultado» si el co
 
 ## Prerrequisitos
 
-- **Tarea.** Un análisis de tareas `accepted`, o la tarea en este turno. Si no existe ninguno de los dos, escríbela con la plantilla `single-task`. Estado: `accepted`. Cámbialo con `/uiux-tasks`. Regenera este flujo con `/uiux-user-flow`.
+- **Tarea.** Un análisis de tareas `accepted`, o la tarea en este turno. Si no existe ninguno de los dos, y este asunto todavía no tiene archivo de tareas, escríbela con la plantilla `single-task`. Estado de ese archivo: `proposed`. No abras un segundo archivo de tareas. Este flujo se queda `proposed` cuando la tarea es esa plantilla o un archivo de tareas `proposed` que ya existe. Este flujo se queda `accepted` cuando la tarea se dijo en este turno o vino de un análisis de tareas `accepted`. Cámbialo con `/uiux-tasks`. Regenera este flujo con `/uiux-user-flow`.
 - **Pantallas.** La lista de pantallas del camino, en este turno. Si falta, plantilla `linear-three`: las pantallas nombradas en el pedido, en ese orden; una pantalla se convierte en esa pantalla y luego un resultado, y el error vuelve a ella con los datos conservados; si no se nombra ninguna, quedan formulario, espera, resultado. Un pago o una acción irreversible inserta una confirmación antes del resultado. Estado: `accepted`. Cámbialo con `/uiux-user-flow`. Regenera con `/uiux-user-flow`.
 
 ## Indicaciones

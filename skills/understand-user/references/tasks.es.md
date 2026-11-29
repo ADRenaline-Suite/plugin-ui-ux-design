@@ -48,7 +48,7 @@ Meta: pagar un pedido con tarjeta.
 
 ## Prerrequisitos
 
-- **Meta.** La dice quien pide el análisis, en este turno. Si falta, plantilla `single-task`: una tarea nombrada a partir del sustantivo o del verbo del pedido; las subtareas son ingresar los datos, confirmar y ver el resultado; cada una depende de la anterior, y la primera no depende de ninguna. Origen: `template single-task`. Estado: `accepted`. Cámbialo con `/uiux-tasks`. Regenera con `/uiux-tasks`.
+- **Meta.** La dice quien pide el análisis, en este turno. Si falta, plantilla `single-task`: una tarea nombrada a partir del sustantivo o del verbo del pedido; las subtareas son ingresar los datos, confirmar y ver el resultado; cada una depende de la anterior, y la primera no depende de ninguna. Origen: `template single-task`. Estado: `proposed`. Un archivo nuevo cuya meta se dijo en este turno queda `accepted`. Cámbialo con `/uiux-tasks`. Regenera con `/uiux-tasks`.
 
 ## Indicaciones
 
@@ -63,7 +63,7 @@ No hay un comando anterior. La indicación única es el camino.
 
 ## Terminado
 
-- La meta es una frase. El origen es el caso de uso, la conversación o la plantilla `single-task`. Cuando se usó la plantilla, `Assumed` lo dice.
+- La meta es una frase. El origen es el caso de uso, la conversación o la plantilla `single-task`. Cuando se usó la plantilla, `Assumed` lo dice y el archivo se queda `proposed`. Un archivo nuevo cuya meta se dijo en este turno queda `accepted`. Editar un archivo `proposed` que ya existe lo deja `proposed`.
 - Las tareas están numeradas y en orden. Cada una tiene subtareas y Depende de. No se añadió ninguna tarea que quien pide no describió y que la meta no exige, salvo las tres subtareas de la plantilla `single-task`.
 - No hay pantallas, apariencia visual, texto final, métricas ni una persona.
 - La línea de fuente cita Nielsen Norman Group, Task Analysis.

@@ -48,7 +48,7 @@ Pago, web, Material Design 3. Compact: monto, formulario y «Pagar» en una colu
 
 ## Prerrequisitos
 
-- **Tarea.** Un análisis de tareas `accepted`, o la tarea de este turno. Si no existe ninguno, escribe el análisis de tareas en este turno con la plantilla `single-task`. Estado de ese archivo: `accepted`. Este wireframe se queda `accepted`. Cambia la tarea con `/uiux-tasks`. Regenera este wireframe con `/uiux-wireframe`.
+- **Tarea.** Un análisis de tareas `accepted`, o la tarea de este turno. Si no existe ninguno, y este asunto todavía no tiene archivo de tareas, escribe el análisis de tareas en este turno con la plantilla `single-task`. Estado de ese archivo: `proposed`. No abras un segundo archivo de tareas. Este wireframe se queda `proposed` cuando la tarea es esa plantilla o un archivo de tareas `proposed` que ya existe. Este wireframe se queda `accepted` cuando la tarea se dijo en este turno o vino de un análisis de tareas `accepted`. Cambia la tarea con `/uiux-tasks`. Regenera este wireframe con `/uiux-wireframe`.
 
 ## Indicaciones
 

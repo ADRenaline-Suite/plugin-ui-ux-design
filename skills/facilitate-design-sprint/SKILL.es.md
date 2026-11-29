@@ -57,7 +57,7 @@ Este skill no tiene una parada que no escriba nada. No inventes el nombre ni la 
 
 La carpeta es `adrenaline/ui-ux-design/` en la raíz del proyecto. Si `.cursor/adrenaline.json` tiene `outputDirs["plugin-ui-ux-design"]` en una ruta relativa, sin `..` y no absoluta, usa esa ruta. Si falta el archivo, la clave o una ruta válida, usa `adrenaline/ui-ux-design/` y, en el último caso, dilo. Si `adrenaline/ui-ux-design/` aún no existe y `ui-ux-design/` en la raíz ya tiene el `ORIGIN.json` o el `STATUS.md` de este plugin, sigue escribiendo ahí y dilo. Crea la carpeta si no existe. No escribas fuera de ella.
 
-Un asunto es una subcarpeta, `<topic>` en kebab-case (`login`, `reservar-mesa`). Los archivos de ese asunto van ahí, incluidas las piezas escritas en el mismo turno. Un asunto distinto abre otra subcarpeta. `<NNN>` es el siguiente número libre en toda la carpeta de salida, y no se reutiliza. `STATUS.md` y `ORIGIN.json` se quedan en la carpeta de salida. La celda `archivo` es `<topic>/<archivo>`.
+Un asunto es una subcarpeta, `<topic>` en kebab-case (`login`, `reservar-mesa`). Cada pieza de ese asunto va en `<topic>/<type>/`, donde `<type>` es el id de la pieza en inglés (`wireframe`, `sketch`, `mock`, `tasks`), incluidos los archivos escritos en el mismo turno. Un asunto distinto abre otra subcarpeta. `<NNN>` es el siguiente número libre de toda la carpeta de salida, y no se reutiliza. `STATUS.md` y `ORIGIN.json` se quedan en la carpeta de salida. La celda `archivo` es `<topic>/<type>/<file>`.
 
 El archivo es `<NNN>-sprint-frame-<topic>.md` o `<NNN>-solution-sketch-<topic>.md`. `<NNN>` es el siguiente entero libre, de tres dígitos, y no se reutiliza.
 
@@ -65,12 +65,15 @@ Mantén `<carpeta>/STATUS.md` con las columnas `N`, `archivo`, `estado`, `sustit
 
 Mantén `<carpeta>/ORIGIN.json` junto a `STATUS.md`. No es un archivo `<NNN>` y no tiene fila en `STATUS.md`. Escríbelo cuando se crea la carpeta. En una entrega posterior, escríbelo de nuevo solo si falta o si un campo difiere. Los campos son `suite` `ADRenaline-Suite`, `plugin` `plugin-ui-ux-design`, `repository` `https://github.com/ADRenaline-Suite/plugin-ui-ux-design` y `convention` `adr-001`. El marcador nombra la carpeta. No dice que cada archivo de dentro quedó sin cambios.
 
-Si el asunto ya tiene un archivo del mismo tipo:
+Si este asunto ya tiene esta pieza:
 
-- La persona pide enmendar ese mismo archivo: edita el mismo archivo, conserva el `<NNN>` y conserva `accepted` si ya lo estaba.
-- La persona lo reemplaza: el siguiente `<NNN>`, la fila anterior pasa a `superseded` (`sustituye` apunta al `N` nuevo) y la fila nueva toma el estado que corresponde.
-- Un segundo boceto de solución para otra idea: el siguiente `<NNN>`. No sustituyas la otra idea.
-- Asunto nuevo: el siguiente `<NNN>`.
+- Un archivo `proposed` se edita. Conserva el `<NNN>` y sigue `proposed`. No abras otro archivo. Un `proposed` no pasa a `superseded`. Pedir una versión nueva de un `proposed` también edita ese archivo.
+- Un archivo `accepted` se queda igual, salvo que este mensaje sea una instrucción directa. La instrucción nombra el `<NNN>` y un acto: enmendar (`enmienda el 012`, `amend 012`) o una versión nueva (`versión nueva del 012`, `new version of 012`). Enmendar edita ese archivo, conserva el `<NNN>` y lo deja `accepted`. Una versión nueva toma el siguiente `<NNN>` y deja esa fila nueva `proposed`. Las filas del `<NNN>` anterior pasan a `superseded` (`sustituye` apunta al `N` nuevo). Borra los archivos anteriores. Las filas de `STATUS.md` se quedan. `notas` es `archivo borrado`, sin `|`.
+- Un cambio a un `accepted` que no nombra el `<NNN>` y el acto no escribe nada. La respuesta pide una instrucción: enmendar ese `<NNN>`, o una versión nueva.
+- Un archivo `deprecated` se borra cuando quien pide lo quiere quitar. La fila de `STATUS.md` se queda, con estado `deprecated` y `notas` `archivo borrado`, sin `|`.
+- Un asunto nuevo, o una pieza que este asunto aún no tiene, toma el siguiente `<NNN>`. Su estado es el que este skill nombra para una entrega nueva.
+- Si más de un `proposed` coincide con esta pieza y este asunto, edita el de `<NNN>` más alto y di cuál.
+- Un segundo boceto de solución para otra idea toma el siguiente `<NNN>`. La otra idea se queda como está.
 
 `proposed` cuando se aplicó una plantilla, o cuando la idea sigue pendiente. `accepted` cuando los datos que la referencia exige vinieron de la persona o de un archivo `accepted`. Al cerrar, di la carpeta, el archivo, el `N`, el estado y el comando siguiente. No ejecutes ese comando.
 
@@ -206,7 +209,8 @@ participant,task,success,time_s,errors,assistance,notes
 Antes de cerrar, evalúa esta lista y la lista `## Terminado` de la referencia de esta situación. Un comando fija la situación: usa la referencia que nombra ese comando. Cada ítem es cierto, o corriges la entrega en este turno. No dejes un archivo que falle un ítem. No lo marques `accepted` mientras un ítem falla. Una plantilla que nombra la referencia se aplica y se anota en Assumed; la entrega usa el estado que nombra esa referencia. Un pedido de los pasos no escribe archivos y no usa los ítems de entrega de abajo: la respuesta es la secuencia de la semana.
 
 - La situación de este turno es la única que se escribe, salvo que el pedido pidiera dos. Cada entrega tiene su `<NNN>`.
-- Los archivos están solo en la carpeta de salida, bajo `<topic>/`, con el nombre que dice Entrega. `<NNN>` no se reutiliza. `STATUS.md` coincide con los archivos y con el estado que esta situación permite. Un hueco que la referencia deja en `proposed` se queda en `proposed`.
+- Un archivo `proposed` de esta pieza se edita en su sitio y sigue `proposed`. Un `accepted` cambia solo cuando el mensaje nombra su `<NNN>` y dice enmendar o versión nueva. Una versión nueva marca la fila anterior `superseded`, borra ese archivo y conserva la fila.
+- Los archivos están solo en la carpeta de salida, bajo `<topic>/<type>/`, con el nombre que dice Entrega. `<NNN>` no se reutiliza. `STATUS.md` coincide con los archivos y con el estado que esta situación permite. Un hueco que la referencia deja en `proposed` se queda en `proposed`.
 - `ORIGIN.json` está en la carpeta de salida. Sus cuatro campos coinciden con este plugin. No tiene fila en `STATUS.md`.
 - El idioma del artefacto coincide con el pedido. Las columnas de `STATUS.md` siguen `N`, `archivo`, `estado`, `sustituye`, `notas`.
 - Cada campo que exige la plantilla está lleno. No queda un placeholder (`#…`, `<task>`, `TBD`, lorem ipsum). Un campo que la referencia manda dejar en blanco hasta que llegue el dato está en blanco a propósito, y el estado es el que nombra la referencia.

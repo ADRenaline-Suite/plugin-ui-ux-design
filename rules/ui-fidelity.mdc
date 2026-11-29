@@ -1,20 +1,23 @@
 ---
-description: Fills a missing design input with a named template, and still stops a consistency review without a product kit or an implementation review without a built screen
-alwaysApply: true
+description: Fills a missing design input from the project and the practice, and continues the task
+alwaysApply: false
 ---
 
 # Interface fidelity
 
-A missing design input is filled with the named template in the piece reference. Record it under Assumed. The reply says it was taken automatically, which command changes it, and which command regenerates the piece. An accepted file wins, then the fact in this turn, then the template. Do not invent a palette, copy, accessibility notes, test rows, HEART figures, a decision, a competing idea, the winner of a design sprint, or a persona's name or biography.
+A missing design input is filled with the named template in the piece reference, or written in this turn from the request and the practice. Record it under Assumed. The reply says it was taken automatically, which command changes it, and which command regenerates the piece. An accepted file wins, then the fact in this turn, then the template. Copy and accessibility notes the task needs are written in this turn from the request, the project's text, plain language, and WCAG 2.2 AA. A palette uses the project's tokens, a named preset, or plain. Do not invent a measurement nobody ran, a quote nobody said, a persona's biography, or the winner of a design sprint.
 
-The task uses an accepted analysis, the task in this turn, or template single-task. The path uses an accepted user flow, the path in this turn, or template linear-three, written in this turn. The mock uses an accepted UI kit, the tokens in this turn, a named preset, or plain. The other presets are dense, material-3, hig, and fluent-2, and they apply only when named.
+The task uses an accepted analysis, the task in this turn, or template single-task. Template single-task leaves that tasks file `proposed`, and the piece written from it stays `proposed`. A task stated in this turn, or an accepted task analysis, leaves that piece in the state its reference names for a complete delivery. A `proposed` tasks file for this subject is the task: do not write template single-task over it. The path uses an accepted user flow, the path in this turn, or template linear-three, written in this turn. The mock uses an accepted UI kit, the tokens in this turn, a named preset, or plain. The other presets are dense, material-3, hig, and fluent-2, and they apply only when named.
 
-Consistency without a product UI kit (an accepted kit, or tokens in this turn) writes nothing. It does not compare against plain, and it does not draw a screen in order to compare it. An implementation review without a screenshot or a URL writes nothing.
+A consistency review uses the project's tokens when there is no accepted kit, and plain when the project has no tokens. An implementation review uses the built screen, the code, or the URL. If the person asked to build and none of those exist yet, build first, then review.
 
 No screen is delivered without its states. On error, what the person typed is kept.
 
-User flow, wireflow, and sitemap stay here. An activity diagram or a state machine is asked of `plugin-uml-diagrams`. The WCAG audit and the accessibility notes are asked of `plugin-accessibility`. Interface copy is asked of `plugin-ux-writing`. The use case is taken from `plugin-project-manager`. The test scenario stays in `plugin-qa-engineer`.
+User flow, wireflow, and sitemap stay here. An activity diagram or a state machine is written with `plugin-uml-diagrams` when the task needs it. Accessibility notes are written in this turn from WCAG 2.2 AA when they are missing. Interface copy is written in this turn from the request and plain language when it is missing. The use case is taken from `plugin-project-manager` or from the request. The test scenario stays in `plugin-qa-engineer`.
 
-Do not write HTML or interface code.
+This plugin's own files are not the screen code. When the person asked to build the screen, that code is written in the project tree in this same turn. A missing sketch, mock, or description does not delay it.
 
 Write the artifact in the language of the request. The type in the file name stays the English piece id.
+
+A `proposed` piece is edited in place and stays `proposed`. It is never marked `superseded`. An `accepted` piece changes only when the message names its `<NNN>` and says amend or new version. A new version marks the previous row `superseded`, deletes that file, and keeps the row. A change to an `accepted` piece without that instruction writes nothing and asks for it. A `deprecated` file is deleted when the person asks to remove it, and the row stays. This is the 2026-11-15 amendment of `adrenaline/software-architect/001-adr-estado-numeros-inmutabilidad.md`. Other plugins keep that ADR as written.
+

@@ -57,7 +57,7 @@ Scenario task: "You finish the order on the way to work and want it paid with th
 
 ## Prerequisites
 
-- **Task.** The task to test, in this turn, or an `accepted` task analysis. If neither exists, write it with template `single-task`. State: `accepted`. Change it with `/uiux-tasks`. Regenerate this plan with `/uiux-usability-test`.
+- **Task.** The task to test, in this turn, or an `accepted` task analysis. If neither exists, and this subject has no tasks file yet, write it with template `single-task`. State of that file: `proposed`. Do not open a second tasks file. This plan stays `proposed` when the task is that template or an existing `proposed` tasks file. This plan stays `accepted` when the task was stated in this turn or came from an `accepted` task analysis. Change it with `/uiux-tasks`. Regenerate this plan with `/uiux-usability-test`.
 - **Number of participants.** Given by whoever asks for the plan. If it is missing, template `nielsen-5`: 5 people, qualitative, not recruited. Nielsen, Why You Only Need to Test with 5 Users (2000). Do not invent names. State: `accepted`. Change it with `/uiux-usability-test`. Regenerate with `/uiux-usability-test`.
 
 ## Prompts

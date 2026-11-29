@@ -18,7 +18,7 @@ The interface solution. An opportunity is not a screen.
 
 1. Copy the persona as the user gave it: name or role, and what is already known about them. If there is no persona, apply template `role-from-task`. Do not invent a name, an age, or a biography.
 2. The scenario is the concrete situation in which the goal happens (where, how hurried, with what information). If the user did not give it, apply template `complete-the-task`.
-3. The phases follow the order of the tasks, if the tasks already exist. If they do not, take the phases from the user's account. If there is no account either, the phases are the three subtasks of template `single-task` (enter the data, confirm, see the result). Do not invent extra stretches. Thought and emotion without evidence stay "no evidence".
+3. The phases follow the order of the tasks, if the tasks already exist. If they do not, take the phases from the user's account. If there is no account either, the phases are the three subtasks of template `single-task` (enter the data, confirm, see the result) and this map stays `proposed`. Do not invent extra stretches. Thought and emotion without evidence stay "no evidence".
 4. In each phase write action, thought, emotion, and opportunity. Thought and emotion come from what the user told (a quote, a complaint, an observation). If there is no evidence, leave the field as "no evidence" and ask. Do not fill in an emotional curve.
 5. The opportunity says what would have to change for that phase. Do not draw the screen.
 

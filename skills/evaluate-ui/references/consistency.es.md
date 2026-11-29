@@ -4,7 +4,7 @@
 
 # Consistencia con el kit de interfaz
 
-Fuente: el kit de interfaz `accepted` del producto. No hay otro estándar. Si no hay un kit `accepted` ni tokens en este turno, sigue «Cuando falta un prerrequisito» en el skill. No compares contra un kit inventado en este turno, y no llenes el hueco con el preset `plain`.
+Fuente: el kit de interfaz `accepted` del producto, los tokens de este turno, o el preset `plain` cuando el proyecto no tiene ninguno. Anota `plain` en Assumed y sigue.
 
 ## Qué fija
 
@@ -35,8 +35,8 @@ El botón «Pagar» usa un azul que no está en `color.action`. Corrección: usa
 
 ## Prerrequisitos
 
-- **Kit de interfaz.** Un kit `accepted`, o los tokens de este turno. Si llegan en este turno, escribe el kit con `define-appearance` antes de comparar. Si no existe ninguno, esta revisión se detiene. No escribas archivos. No compares contra el preset `plain`. Comando anterior: `/uiux-ui-kit`.
-- **Pantalla.** Un archivo `accepted`, o la pantalla descrita en este turno. Si no existe ninguno, esta revisión se detiene. No dibujes una pantalla para compararla. Comando anterior: `/uiux-mock`.
+- **Kit de interfaz.** Un kit `accepted`, los tokens de este turno, o el preset `plain` cuando el proyecto no tiene ninguno. Escribe el kit con `define-appearance` antes de comparar. Anota `plain` en Assumed. No te detengas.
+- **Pantalla.** Un archivo `accepted`, la pantalla descrita en este turno, o la pantalla construida en este turno. Si no hay ninguna y la persona pidió construir, constrúyela o descríbela y luego revisa. No te detengas.
 
 ## Indicaciones
 
@@ -63,6 +63,6 @@ El camino es carrito, pago, resultado. Si el cobro falla, vuelve al pago con los
 
 ## Terminado
 
-- El kit es un archivo accepted, o tokens de este turno escritos con `define-appearance` antes de la comparación. El preset `plain` no se usó para llenar un kit que faltaba.
+- El kit es un archivo accepted, tokens de este turno, o el preset `plain` cuando el proyecto no tiene ninguno. `plain` se nombra en Assumed.
 - Cada desvío nombra el token o el componente, la pantalla, el estado, qué se ve en su lugar y cómo volver al kit. Un desvío intencional no se archiva como accepted: espera a `record-decision`.
 - Las heurísticas y WCAG no quedan sustituidas por este archivo.

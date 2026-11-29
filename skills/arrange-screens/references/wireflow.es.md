@@ -43,7 +43,7 @@ Tres SVG en gris: datos, resultado y error. El de error muestra el aviso y los c
 
 ## Prerrequisitos
 
-- **Tarea.** Un análisis de tareas `accepted`, o la tarea en este turno. Si no existe ninguno de los dos, escríbela con la plantilla `single-task`. Estado: `accepted`. Cámbialo con `/uiux-tasks`. Regenera este wireflow con `/uiux-wireflow`.
+- **Tarea.** Un análisis de tareas `accepted`, o la tarea en este turno. Si no existe ninguno de los dos, y este asunto todavía no tiene archivo de tareas, escríbela con la plantilla `single-task`. Estado de ese archivo: `proposed`. No abras un segundo archivo de tareas. Este wireflow se queda `proposed` cuando la tarea es esa plantilla o un archivo de tareas `proposed` que ya existe. Este wireflow se queda `accepted` cuando la tarea se dijo en este turno o vino de un análisis de tareas `accepted`. Cámbialo con `/uiux-tasks`. Regenera este wireflow con `/uiux-wireflow`.
 - **Camino.** Un flujo de usuario `accepted`, o el camino en este turno. Si no existe ninguno de los dos, escríbelo con la plantilla `linear-three`. Estado: `accepted`. Cámbialo con `/uiux-user-flow`. Regenera este wireflow con `/uiux-wireflow`.
 
 ## Indicaciones

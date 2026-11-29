@@ -53,7 +53,7 @@ gh skill install ADRenaline-Suite/plugin-ui-ux-design
 
 No usa variables ni servicios.
 
-Cada entrega se guarda en `adrenaline/ui-ux-design/<topic>/` en la raíz del proyecto. `<topic>` es el asunto del pedido en kebab-case, así un asunto es una carpeta. `<NNN>` sigue monótono en toda esa carpeta de salida y no se reutiliza. La misma entrega comparte ese número: el Markdown y su SVG, CSV o `.tokens.json`. La carpeta lleva `STATUS.md` (`proposed` | `accepted` | `deprecated` | `superseded`). Al elegir qué seguir, manda `accepted`. Junto a él, `ORIGIN.json` nombra este plugin (`suite`, `plugin`, `repository`, `convention` `adr-001`). No es un archivo `<NNN>`. La prosa del archivo sigue el idioma del pedido. El tipo en el nombre del archivo sigue siendo el id de la pieza en inglés. Las columnas de `STATUS.md` siguen `N`, `archivo`, `estado`, `sustituye`, `notas`.
+Cada entrega se guarda en `adrenaline/ui-ux-design/<topic>/<type>/` en la raíz del proyecto. `<topic>` es el asunto del pedido en kebab-case, así un asunto es una carpeta. `<type>` es el id de la pieza en inglés (`wireframe`, `sketch`, `mock`), así las piezas de un plan quedan juntas y cada tipo en su carpeta. `<NNN>` sigue monótono en toda esa carpeta de salida y no se reutiliza. La misma entrega comparte ese número: el Markdown y su SVG, CSV o `.tokens.json`. La carpeta lleva `STATUS.md` (`proposed` | `accepted` | `deprecated` | `superseded`). Al elegir qué seguir, manda `accepted`. Una pieza `proposed` del mismo asunto se edita en su sitio y sigue `proposed`. Una pieza `accepted` cambia solo cuando el pedido nombra su número y dice enmendarla o abrir una versión nueva. Una versión nueva marca la fila anterior `superseded` y quita ese archivo. La fila se queda. Junto a él, `ORIGIN.json` nombra este plugin (`suite`, `plugin`, `repository`, `convention` `adr-001`). No es un archivo `<NNN>`. La prosa del archivo sigue el idioma del pedido. El tipo en el nombre del archivo sigue siendo el id de la pieza en inglés. Las columnas de `STATUS.md` siguen `N`, `archivo`, `estado`, `sustituye`, `notas`.
 
 Si `adrenaline/ui-ux-design/` aún no existe y `ui-ux-design/` en la raíz ya tiene la salida de este plugin, los archivos siguen ahí.
 
@@ -77,7 +77,7 @@ En Cursor, `/uiux-sketch` o el nombre de otro comando. En Claude Code, el mismo 
 
 Antes de cerrar, el comando revisa la lista de terminado de ese skill y de esa pieza. Un archivo que falla una comprobación se corrige en el mismo turno, o no se marca `accepted`.
 
-Un prerrequisito se cumple con un archivo `accepted` o con el dato escrito en el mismo mensaje. Si falta, el comando escribe la pieza con la plantilla nombrada y lo dice al final: qué se tomó automáticamente, el comando que lo cambia y el comando que regenera la pieza. El sketch y el wireframe se pueden saltar. Un handoff sin texto o sin notas se queda en `proposed`. Sin kit, sin valores y sin un preset nombrado, se escribe el preset `plain`. Los otros presets son `dense`, `material-3`, `hig` y `fluent-2`. Dos comprobaciones siguen sin escribir nada: una revisión de implementación sin captura o sin URL, y una revisión de consistencia sin un kit de interfaz del producto o sin una pantalla. La consistencia no usa `plain`. No se entrega HTML.
+Un prerrequisito se cumple con un archivo `accepted` o con el dato escrito en el mismo mensaje. Si falta, el comando escribe la pieza con la plantilla nombrada y lo dice al final: qué se tomó automáticamente, el comando que lo cambia y el comando que regenera la pieza. La plantilla `single-task` deja el archivo de tareas `proposed`, y la pieza escrita a partir de ella se queda `proposed`. Una tarea dicha en el mensaje, o un análisis de tareas `accepted`, deja esa pieza `accepted` salvo que otro hueco ya la deje `proposed`. El sketch y el wireframe se pueden saltar. Un handoff sin texto o sin notas se queda en `proposed`. Sin kit, sin valores y sin un preset nombrado, se escribe el preset `plain`. Los otros presets son `dense`, `material-3`, `hig` y `fluent-2`. Un texto, una nota o un kit que falte se escribe en este turno a partir del pedido, del lenguaje claro, de WCAG 2.2 AA y del preset plain. Una revisión usa la pantalla construida o el código. Si la persona pidió construir la pantalla, ese código se escribe en el mismo turno.
 
 ## Para qué sirve cada comando
 
@@ -278,7 +278,7 @@ Cada comando pertenece a un skill. El skill es la categoría: agrupa las piezas 
 
 ## Orden y prerrequisitos
 
-Una flecha sólida significa que el destino escribe esa pieza anterior con su plantilla cuando falta, y luego sigue. Una flecha punteada se puede saltar, o la entrega se queda en `proposed`. La flecha gruesa hacia consistencia sigue deteniendo: esa revisión no usa el preset `plain`, y no dibuja una pantalla para compararla. Una revisión de implementación también se detiene cuando no hay captura ni URL. Cada grupo es el skill de esos comandos. El mapa de recorrido, el brief, el moodboard, el card sorting, HEART y la decisión no están en el diagrama: no dependen de otro comando. Sus huecos usan una plantilla, o se quedan en `proposed` con el blanco nombrado en la respuesta.
+Una flecha sólida significa que el destino escribe esa pieza anterior con su plantilla cuando falta, y luego sigue. Una flecha punteada se puede saltar, o la entrega se queda en `proposed`. Una revisión de consistencia usa los tokens del proyecto, o plain cuando el proyecto no tiene. Una revisión de implementación usa la pantalla construida, el código o una URL. Si la persona pidió construir y no hay nada de eso, la pantalla se construye primero. Cada grupo es el skill de esos comandos. El mapa de recorrido, el brief, el moodboard, el card sorting, HEART y la decisión no están en el diagrama: no dependen de otro comando. Sus huecos usan una plantilla, o se quedan en `proposed` con el blanco nombrado en la respuesta.
 
 ```mermaid
 flowchart TD
@@ -336,27 +336,27 @@ flowchart TD
 
 | Skill | Comando | Si falta |
 | --- | --- | --- |
-| `understand-user` | `/uiux-tasks` | Plantilla `single-task`. `accepted` |
-| `understand-user` | `/uiux-journey-map` | Plantillas `role-from-task` y `complete-the-task`. `proposed`. Sin nombre ni biografía |
+| `understand-user` | `/uiux-tasks` | Plantilla `single-task`. `proposed` |
+| `understand-user` | `/uiux-journey-map` | Plantillas `role-from-task` y `complete-the-task`. `proposed`. Sin nombre ni biografía. Las fases de `single-task` también dejan `proposed` |
 | `understand-user` | `/uiux-brief` | `task-unsupported` y `finish-unaided` dejan `proposed`. La plataforma `web` puede dejar `accepted` |
 | `facilitate-design-sprint` | `/uiux-sprint-frame` | `two-year-outcome`, `one-question` y `target-result` dejan `proposed`. No se inventa una persona |
-| `facilitate-design-sprint` | `/uiux-solution-sketch` | Sin idea: `proposed`. `role-from-task` deja `proposed`. `three-beats` puede dejar `accepted` cuando la idea fue dada |
-| `specify-screen` | `/uiux-sketch` | Plantilla `single-task`, escrita en este turno. `accepted` |
-| `specify-screen` | `/uiux-wireframe` | Plantilla `single-task`. `accepted` |
-| `arrange-screens` | `/uiux-user-flow` | Plantillas `single-task` y `linear-three`. `accepted` |
-| `arrange-screens` | `/uiux-wireflow` | Plantillas `single-task` y `linear-three`. `accepted` |
-| `arrange-screens` | `/uiux-sitemap` | Plantillas `one-group` y `single-task`. `accepted` |
+| `facilitate-design-sprint` | `/uiux-solution-sketch` | Sin idea: `proposed`. `role-from-task` deja `proposed`. `three-beats` puede dejar `accepted` cuando la idea fue dada. El archivo de tareas de `single-task` se queda `proposed` |
+| `specify-screen` | `/uiux-sketch` | Plantilla `single-task`, escrita en este turno. `proposed` |
+| `specify-screen` | `/uiux-wireframe` | Plantilla `single-task`. `proposed` |
+| `arrange-screens` | `/uiux-user-flow` | La plantilla `single-task` deja `proposed`. La plantilla `linear-three` sola deja `accepted` |
+| `arrange-screens` | `/uiux-wireflow` | La plantilla `single-task` deja `proposed`. La plantilla `linear-three` sola deja `accepted` |
+| `arrange-screens` | `/uiux-sitemap` | La plantilla `single-task` deja `proposed`. La plantilla `one-group` sola deja `accepted` |
 | `define-appearance` | `/uiux-moodboard` | Plantilla `neutral`. `proposed`. No se busca una galería |
 | `define-appearance` | `/uiux-ui-kit` | Preset `plain`. `accepted`. Los otros presets se nombran |
-| `specify-screen` | `/uiux-mock` | `single-task`, `linear-three` y el preset `plain`. `accepted` |
-| `specify-screen` | `/uiux-prototype` | `single-task`, `linear-three` y `task-blocks` (un wireframe en este turno). `accepted` |
+| `specify-screen` | `/uiux-mock` | La plantilla `single-task` deja `proposed`. `linear-three` y el preset `plain` solos dejan `accepted` |
+| `specify-screen` | `/uiux-prototype` | La plantilla `single-task` deja `proposed`. `linear-three` y `task-blocks` solos dejan `accepted` |
 | `specify-screen` | `/uiux-handoff` | Escribe la cadena del mock si hace falta. El texto y las notas se quedan en blanco. `proposed` hasta que lleguen |
 | `evaluate-ui` | `/uiux-heuristics` | Escribe un sketch si no hay pantalla. La revisión se queda en `proposed` |
 | `evaluate-ui` | `/uiux-cognitive-walkthrough` | `single-task` y `linear-three`. `proposed` si se escribieron en este turno |
-| `evaluate-ui` | `/uiux-consistency` | Se detiene. Sin kit del producto, o sin pantalla: no se escribe nada. `plain` no se usa |
+| `evaluate-ui` | `/uiux-consistency` | Usa los tokens del proyecto, o plain si el proyecto no tiene. Una pantalla que falta se describe o se construye en este turno, y luego se revisa |
 | `evaluate-ui` | `/uiux-flow-review` | Plantilla `linear-three`. `proposed` si el flujo se escribió en este turno |
 | `evaluate-ui` | `/uiux-implementation-review` | Se detiene sin captura o sin URL. Sin un handoff `accepted` se queda en `proposed` |
-| `test-with-users` | `/uiux-usability-test` | `single-task` y `nielsen-5` (5 personas, cualitativo, no reclutadas). `accepted` |
+| `test-with-users` | `/uiux-usability-test` | La plantilla `single-task` deja `proposed`. `nielsen-5` sola (5 personas, cualitativo, no reclutadas) deja `accepted` |
 | `test-with-users` | `/uiux-test-analysis` | Sin filas: los resultados se quedan en blanco. `proposed`. No se inventa nada |
 | `test-with-users` | `/uiux-card-sorting` | Plantilla `open`. Una lista de tarjetas vacía se queda en `proposed` |
 | `test-with-users` | `/uiux-tree-testing` | Escribe un sitemap con `one-group`. Un plan es `accepted` |

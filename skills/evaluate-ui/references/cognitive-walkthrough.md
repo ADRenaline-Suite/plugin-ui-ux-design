@@ -58,7 +58,7 @@ Step "confirm the payment" in the network-error state. Question 4: no. The butto
 
 ## Prerequisites
 
-- **Task.** An `accepted` task analysis, or the task in this turn. If neither exists, write it with template `single-task`. Change it with `/uiux-tasks`. Regenerate this walkthrough with `/uiux-cognitive-walkthrough`.
+- **Task.** An `accepted` task analysis, or the task in this turn. If neither exists, and this subject has no tasks file yet, write it with template `single-task`. State of that file: `proposed`. Do not open a second tasks file. Change it with `/uiux-tasks`. Regenerate this walkthrough with `/uiux-cognitive-walkthrough`.
 - **Steps.** An `accepted` user flow, or the steps in this turn. If neither exists, write the flow with template `linear-three`. Change it with `/uiux-user-flow`. Regenerate this walkthrough with `/uiux-cognitive-walkthrough`. State of this review: `accepted` when the task and the steps already existed; `proposed` when either was written in this turn from a template.
 
 ## Prompts

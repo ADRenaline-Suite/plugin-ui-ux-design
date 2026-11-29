@@ -61,5 +61,5 @@ There is no earlier command. The single prompt is the way.
 ## Done
 
 - Context, at least two options (including the discarded one), the decision, and the consequences are present. The decision is the one the user made. If they have not chosen, the state is `proposed` and the decision says pending. The winning option was not picked by the skill.
-- The state in the file and the `STATUS.md` row are the same. A replacement uses the next `<NNN>` and marks the previous row `superseded`.
+- The state in the file and the `STATUS.md` row are the same. A `proposed` decision is edited in place. An `accepted` decision changes only when the message names its `<NNN>` and says amend or a new version. A new version uses the next `<NNN>`, marks the previous row `superseded`, deletes that file, and keeps the row.
 - Consequences name which delivery changes. The handoff, the kit, and the flow were not rewritten in this file.

@@ -39,7 +39,7 @@ Payment screen. Blocks of the ideal state: amount, card details, action "Pay". E
 
 ## Prerequisites
 
-- **Task.** An `accepted` task analysis, or the task in this turn. If neither exists, write the task analysis in this turn with template `single-task` (one task named from the request; subtasks enter the data, confirm, see the result). State of that file: `accepted`. This sketch stays `accepted`. Change the task with `/uiux-tasks`. Regenerate this sketch with `/uiux-sketch`.
+- **Task.** An `accepted` task analysis, or the task in this turn. If neither exists, and this subject has no tasks file yet, write the task analysis in this turn with template `single-task` (one task named from the request; subtasks enter the data, confirm, see the result). State of that file: `proposed`. Do not open a second tasks file. This sketch stays `proposed` when the task is that template or an existing `proposed` tasks file. This sketch stays `accepted` when the task was stated in this turn or came from an `accepted` task analysis. Change the task with `/uiux-tasks`. Regenerate this sketch with `/uiux-sketch`.
 
 ## Prompts
 

@@ -48,7 +48,7 @@ Payment, web, Material Design 3. Compact: amount, form, and "Pay" in one column.
 
 ## Prerequisites
 
-- **Task.** An `accepted` task analysis, or the task in this turn. If neither exists, write the task analysis in this turn with template `single-task`. State of that file: `accepted`. This wireframe stays `accepted`. Change the task with `/uiux-tasks`. Regenerate this wireframe with `/uiux-wireframe`.
+- **Task.** An `accepted` task analysis, or the task in this turn. If neither exists, and this subject has no tasks file yet, write the task analysis in this turn with template `single-task`. State of that file: `proposed`. Do not open a second tasks file. This wireframe stays `proposed` when the task is that template or an existing `proposed` tasks file. This wireframe stays `accepted` when the task was stated in this turn or came from an `accepted` task analysis. Change the task with `/uiux-tasks`. Regenerate this wireframe with `/uiux-wireframe`.
 
 ## Prompts
 

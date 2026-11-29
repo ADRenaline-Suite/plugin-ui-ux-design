@@ -20,7 +20,7 @@ The form of the interface. The brief does not choose sketch, wireframe, or mock.
 2. "Who it is for" uses the persona the user provided. If there is no persona yet, describe who the user named and do not invent a profile.
 3. Constraints: platform (web, iOS, Android, Windows), the UI kit if one exists, and deadlines if there are any. If the platform is not stated, apply template `web`.
 4. Each success criterion can be checked: what is measured, on which task, and against which threshold. If the user has no threshold, apply template `finish-unaided`. Do not put in a percentage of your own.
-5. If a later test or review contradicts the brief, do not rewrite it in silence: that is another decision, with the next `<NNN>`, or an amendment if the user asks for one.
+5. If a later test or review contradicts the brief, follow the delivery rules for an existing piece. A `proposed` brief is edited in place. An `accepted` brief changes only when the message names its `<NNN>` and says amend or a new version.
 
 ## Template
 

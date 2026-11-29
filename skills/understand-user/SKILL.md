@@ -52,21 +52,21 @@ A template the reference marks `accepted` leaves the delivery `accepted`. A temp
 
 If the reference gives no template and does not stop, write the artifact as it says and, when you close, name the command that fills the gap. Say that the blank was left on purpose and that nothing was invented for it.
 
-Two checks still stop the delivery. Write no files for that piece. Reply with only this, in the language of the request:
+A missing input does not stop the task. Read the project first. When the copy, the notes, the kit, the task, or the path is missing, write it in this turn from the request and the practice, record it under Assumed, and continue. Do not reply with only "Missing:".
 
-1. "Missing:" and the names that are missing.
-2. "In one message:" and the single prompt from the reference. Fill it with what the person already said. Where a value is missing, leave the gap (`#…`, `<task>`).
-3. "Or, in this order:" and the earlier commands that are still missing, in the order of the reference, each with its prompt. Omit this block if there is no earlier command. Omit commands whose prerequisite is already met.
+A review uses the built screen, the code, or the description in this turn. If none of those exist and the person asked to build, build first. A measurement nobody ran and a quote nobody said stay blank. The rest of the task is still delivered.
 
-Those two are a screenshot or a URL for `/uiux-implementation-review`, and a product UI kit for `/uiux-consistency` (an `accepted` kit, or tokens in this turn). Consistency also stops when no `accepted` screen exists and this turn does not describe one. Do not draw a screen in order to compare it, and do not compare against preset `plain`.
+Copy and accessibility notes that the task needs are written in this turn from the request, the project's existing text, plain language, and WCAG 2.2 AA. A palette uses the project's tokens, a named preset, or plain. Do not invent a persona's biography or the winner of a sprint. Do not produce a sketch, a mock, or a handoff unless the person asked for that file.
 
-Do not invent copy, accessibility notes, test rows, HEART figures, a chosen decision, a persona's name or biography, or a palette. Those gaps stay blank, or use the template the reference names, and the delivery stays in the state the reference names.
+## Finish the task
+
+Deliver what was asked. Fill missing facts from the project and this skill's practice. Do not invent wireframes, mocks, handoffs, use cases, copy files, or accessibility notes unless the person asked for them. Do not stop with only a Missing list.
 
 ## Delivery
 
 The folder is `adrenaline/ui-ux-design/` at the project root. If `.cursor/adrenaline.json` has `outputDirs["plugin-ui-ux-design"]` set to a relative path, without `..` and not absolute, use that path. If the file, the key, or a valid path is missing, use `adrenaline/ui-ux-design/` and, in the last case, say so. If `adrenaline/ui-ux-design/` does not exist yet and `ui-ux-design/` at the project root already has this plugin's `ORIGIN.json` or `STATUS.md`, keep writing there and say so. Create the folder if it does not exist. Do not write outside it. Do not choose another plugin's folder.
 
-One subject is one subfolder, `<topic>` in kebab-case (`login`, `crud-usuarios-permisos`). Files of that subject go there, including the pieces written in the same turn. A different subject gets a new subfolder. `<NNN>` is the next free number in the whole output folder, and it is not reused. `STATUS.md` and `ORIGIN.json` stay in the output folder. The `archivo` cell is `<topic>/<file>`.
+One subject is one subfolder, `<topic>` in kebab-case (`login`, `crud-usuarios-permisos`). Each piece of that subject goes in `<topic>/<type>/`, where `<type>` is the English piece id (`wireframe`, `sketch`, `mock`, `tasks`), including the files written in the same turn. A different subject gets a new subfolder. `<NNN>` is the next free number in the whole output folder, and it is not reused. `STATUS.md` and `ORIGIN.json` stay in the output folder. The `archivo` cell is `<topic>/<type>/<file>`.
 
 Each new file is named `<NNN>-<type>-<topic>.<ext>`. `<NNN>` is the next free integer in that folder, three digits, and it is not reused. `<type>` is `tasks`, `journey-map`, or `brief`. `<topic>` is kebab-case. This skill writes Markdown.
 
@@ -74,20 +74,24 @@ Keep `<folder>/STATUS.md` with columns `N`, `archivo`, `estado`, `sustituye`, an
 
 Keep `<folder>/ORIGIN.json` beside `STATUS.md`. It is not an `<NNN>` file and it has no row in `STATUS.md`. Write it when the folder is created. On a later delivery, write it again only when it is missing or a field differs. The fields are `suite` `ADRenaline-Suite`, `plugin` `plugin-ui-ux-design`, `repository` `https://github.com/ADRenaline-Suite/plugin-ui-ux-design`, and `convention` `adr-001`. The marker names the folder. It does not say that each file inside is unchanged.
 
-If the topic already has a file:
+If this subject already has this piece:
 
-- The user asks to change that delivery: edit the same files, keep the `<NNN>`, and leave it `accepted`.
-- The user asks for a replacement or a new decision on the same topic: take the next `<NNN>`, mark the previous row `superseded` (`sustituye` points at the new `N`), and leave the new row `accepted`.
-- Otherwise: next `<NNN>` and an `accepted` row.
+- A `proposed` file is edited. Keep the `<NNN>` and leave it `proposed`. Do not open another file. A `proposed` file is never marked `superseded`. A request for a new version of a `proposed` file still edits that file.
+- An `accepted` file stays as it is unless this message is a direct instruction. The instruction names the `<NNN>` and one act: amend (`amend 012`, `enmienda el 012`) or a new version (`new version of 012`, `versión nueva del 012`). Amend edits that file, keeps the `<NNN>`, and keeps `accepted`. A new version takes the next `<NNN>` and leaves that new row `proposed`. The rows of the previous `<NNN>` become `superseded` (`sustituye` points at the new `N`). Delete the previous files. Keep those `STATUS.md` rows. Set `notas` to `file removed`, with no `|`.
+- A change to an `accepted` file that does not name the `<NNN>` and the act writes nothing. The reply asks for one instruction: amend that `<NNN>`, or a new version.
+- A `deprecated` file is deleted when the user asks to remove it. The `STATUS.md` row stays, state `deprecated`, `notas` `file removed`, with no `|`.
+- A new subject, or a piece this subject does not have yet, takes the next `<NNN>`. Its state is the one this skill names for a new delivery.
+- When more than one `proposed` file matches this piece and this subject, edit the one with the highest `<NNN>` and say which one.
 
-A new delivery is `accepted`, unless the reference says the template leaves it `proposed`. The journey map is `proposed` when `role-from-task` or `complete-the-task` was used. The brief is `proposed` when `task-unsupported` or `finish-unaided` was used. Platform template `web` alone leaves the brief `accepted`. It is also `proposed` when the user asks for a draft. When you close, say the folder, the file, the `N`, and the state.
+A new delivery is `accepted`, unless the reference says the template leaves it `proposed`. Template `single-task` leaves the tasks file `proposed`. The journey map is `proposed` when `role-from-task` or `complete-the-task` was used, and when its phases came from template `single-task`. The brief is `proposed` when `task-unsupported` or `finish-unaided` was used. Platform template `web` alone leaves the brief `accepted`. It is also `proposed` when the user asks for a draft. When you close, say the folder, the file, the `N`, and the state.
 
 ## Done
 
-Before you close, evaluate this list and the `## Done` list in the reference for this situation. A command fixes the situation: use the reference that command names. Every item is true, or you fix the delivery in this turn. Do not leave a file that fails an item. Do not mark it `accepted` while an item fails. A template the reference names is applied and recorded under Assumed; the delivery uses the state that reference names. A prerequisite that still stops the delivery is not a failed list: follow "When a prerequisite is missing" and write no files for that piece.
+Before you close, evaluate this list and the `## Done` list in the reference for this situation. A command fixes the situation: use the reference that command names. Every item is true, or you fix the delivery in this turn. Do not leave a file that fails an item. Do not mark it `accepted` while an item fails. A template the reference names is applied and recorded under Assumed; the delivery uses the state that reference names. A missing input is written from what was read and from the request, then the piece continues.
 
 - The situation of this turn is the only one written, unless the request asked for two. Each delivery has its own `<NNN>`.
-- Files are only in the output folder, under `<topic>/`, named as Delivery says. `<NNN>` is not reused. `STATUS.md` matches the files and the state this situation allows. A gap the reference leaves as `proposed` stays `proposed`.
+- A `proposed` file of this piece is edited in place and stays `proposed`. An `accepted` file changes only when the message names its `<NNN>` and says amend or new version. A new version marks the previous row `superseded`, deletes that file, and keeps the row.
+- Files are only in the output folder, under `<topic>/<type>/`, named as Delivery says. `<NNN>` is not reused. `STATUS.md` matches the files and the state this situation allows. A gap the reference leaves as `proposed` stays `proposed`.
 - `ORIGIN.json` is in the output folder. Its four fields match this plugin. It has no row in `STATUS.md`.
 - The artifact language matches the request. `STATUS.md` columns stay `N`, `archivo`, `estado`, `sustituye`, `notas`.
 - Every field the template requires is filled. No placeholder remains (`#…`, `<task>`, `TBD`, lorem ipsum). A field the reference tells you to leave blank until data arrives is blank on purpose, and the state is the one the reference names.
@@ -98,4 +102,4 @@ Before you close, evaluate this list and the `## Done` list in the reference for
 
 Input: "The goal is to pay an order with a card. The use case is pay the cart."
 
-Output: `adrenaline/ui-ux-design/pay-order/001-tasks-pay-order.md`, an `accepted` row in `STATUS.md`. The Markdown lists the goal, the tasks in order (review the amount, enter the card, confirm), and the subtasks the user described. It adds neither a persona nor a screen. A request written in Spanish produces the same fields with Spanish prose.
+Output: `adrenaline/ui-ux-design/pay-order/tasks/001-tasks-pay-order.md`, an `accepted` row in `STATUS.md`. The Markdown lists the goal, the tasks in order (review the amount, enter the card, confirm), and the subtasks the user described. It adds neither a persona nor a screen. A request written in Spanish produces the same fields with Spanish prose.

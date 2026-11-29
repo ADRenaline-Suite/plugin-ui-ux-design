@@ -44,9 +44,9 @@ Measures, annotated tokens, and accessibility requirements. Those stay in the ha
 
 ## Prerequisites
 
-- **Task.** An `accepted` task analysis, or the task in this turn. If neither exists, write it with template `single-task`. State: `accepted`. Change it with `/uiux-tasks`. Regenerate this prototype with `/uiux-prototype`.
+- **Task.** An `accepted` task analysis, or the task in this turn. If neither exists, and this subject has no tasks file yet, write it with template `single-task`. State of that file: `proposed`. Do not open a second tasks file. This prototype stays `proposed` when the task is that template or an existing `proposed` tasks file. This prototype stays `accepted` when the task was stated in this turn or came from an `accepted` task analysis. Change it with `/uiux-tasks`. Regenerate this prototype with `/uiux-prototype`.
 - **Path.** An `accepted` user flow, or the path in this turn. If neither exists, write it with template `linear-three` (same screen rules as the mock). State: `accepted`. Change it with `/uiux-user-flow`. Regenerate this prototype with `/uiux-prototype`.
-- **Drawn screen.** An `accepted` mock, or an `accepted` wireframe, or the screen's blocks in this turn. If none of these exist, write a wireframe in this turn with template `task-blocks`: one block per subtask of the task, plus the primary action. State: `accepted`. Change it with `/uiux-wireframe` or `/uiux-mock`. Regenerate this prototype with `/uiux-prototype`.
+- **Drawn screen.** An `accepted` mock, or an `accepted` wireframe, or the screen's blocks in this turn. If none of these exist, write a wireframe in this turn with template `task-blocks`: one block per subtask of the task, plus the primary action. State: `accepted` when the task was stated in this turn or came from an `accepted` task analysis, and `proposed` when the task file is `proposed`. Change it with `/uiux-wireframe` or `/uiux-mock`. Regenerate this prototype with `/uiux-prototype`.
 
 ## Prompts
 
